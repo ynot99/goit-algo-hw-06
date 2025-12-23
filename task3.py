@@ -1,6 +1,6 @@
 import networkx as nx
 
-from graph import G
+from my_graph import MY_GRAPH
 
 
 def dijkstra(graph: nx.Graph, start: str) -> dict[str, float]:
@@ -32,10 +32,10 @@ def dijkstra(graph: nx.Graph, start: str) -> dict[str, float]:
     return distances
 
 
-# Виклик функції для початкової вершини
-start_node = "Bagrationi St. - Tbel Abuseridze St. Intersection"
-result = dijkstra(G, start_node)
+if __name__ == "__main__":
+    START_NODE = "Bagrationi St. - Tbel Abuseridze St. Intersection"
+    result = dijkstra(MY_GRAPH, START_NODE)
 
-print(f"Найкоротші відстані від '{start_node}':")
-for vertex, distance in result.items():
-    print(f"  {vertex}: {distance}")
+    print(f"Найкоротші відстані від '{START_NODE}':")
+    for vertex, distance in result.items():
+        print(f"  {vertex}: {distance:<.2f}")

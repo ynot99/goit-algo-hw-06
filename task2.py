@@ -2,14 +2,14 @@ from collections import deque
 
 import networkx as nx
 
-from graph import G
+from my_graph import MY_GRAPH
 
 
 def dfs_recursive(graph: nx.Graph, vertex: str, visited=None):
     if visited is None:
         visited = set()
     visited.add(vertex)
-    print(vertex, end=' ')  # Відвідуємо вершину
+    print("- " + vertex)
     for neighbor in graph.neighbors(vertex):
         if neighbor not in visited:
             dfs_recursive(graph, neighbor, visited)
@@ -27,7 +27,7 @@ def bfs_recursive(graph: nx.Graph, queue: deque, visited=None):
     # Перевіряємо, чи відвідували раніше дану вершину
     if vertex not in visited:
         # Якщо не відвідували, друкуємо вершину
-        print(vertex, end=" ")
+        print("- " + vertex)
         # Додаємо вершину до множини відвіданих вершин.
         visited.add(vertex)
         # Додаємо невідвіданих сусідів даної вершини в кінець черги.
@@ -36,6 +36,9 @@ def bfs_recursive(graph: nx.Graph, queue: deque, visited=None):
     bfs_recursive(graph, queue, visited)
 
 
-dfs_recursive(G, "Bagrationi St. - Tbel Abuseridze St. Intersection")
-print("\n")
-bfs_recursive(G, deque(["Bagrationi St. - Tbel Abuseridze St. Intersection"]))
+if __name__ == "__main__":
+    START_NODE = "Bagrationi St. - Tbel Abuseridze St. Intersection"
+    print("=== DEPTH-FIRST SEARCH (DFS) ORDER ===\n")
+    dfs_recursive(MY_GRAPH, START_NODE)
+    print("\n=== BREADTH-FIRST SEARCH (BFS) ORDER ===\n")
+    bfs_recursive(MY_GRAPH, deque([START_NODE]))

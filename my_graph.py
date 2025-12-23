@@ -1,6 +1,6 @@
 import networkx as nx
 
-G = nx.Graph()
+MY_GRAPH = nx.Graph()
 
 # Batumi streets around Adjarabet Arena
 STREETS = [
@@ -20,7 +20,7 @@ STREETS = [
 
 # Define street connections (edges) with distances in general units
 CONNECTIONS = [
-    # Bagrationi St. connections until the Arena
+    # (Bottom) Bagrationi St. connections until the Arena
     (
         "Bagrationi St. - Tbel Abuseridze St. Intersection",
         "Agmashenebeli St. Bottom",
@@ -29,7 +29,7 @@ CONNECTIONS = [
     ("Agmashenebeli St. Bottom", "Gen A. Abashidze St. Bottom", {"weight": 1.2}),
     ("Gen A. Abashidze St. Bottom", "Gudiashvili St. Bottom", {"weight": 1.2}),
     ("Gudiashvili St. Bottom", "Juli Shartava Ave. Bottom", {"weight": 1.2}),
-    # Tbel Abuseridze St. connections until the Arena
+    # (Top) Tbel Abuseridze St. connections until the Arena
     (
         "Bagrationi St. - Tbel Abuseridze St. Intersection",
         "Agmashenebeli St. Top",
@@ -46,7 +46,7 @@ CONNECTIONS = [
 ]
 
 # Add streets to the graph
-G.add_nodes_from(STREETS)
+MY_GRAPH.add_nodes_from(STREETS)
 
 # Add connections with weights (distances)
-G.add_edges_from(CONNECTIONS)
+MY_GRAPH.add_edges_from(CONNECTIONS)
